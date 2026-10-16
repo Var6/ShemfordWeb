@@ -16,7 +16,7 @@ export const schoolData = {
 
   // Location & Contact
   contact: {
-    phone: "+91 9431201060",
+    phone: "+91 9431201060 / +91 9534098666",
     email: "admissions@shemfordpatna.com",
     website: "https://shemfordpatna.com",
     address: "Jaganpur, Patna, Bihar, India",
@@ -88,7 +88,7 @@ export const schoolData = {
     feeStructure: "Please contact school for detailed fee structure",
     scholarship: "Merit-based scholarships available (contact for details)",
     admissionContact: "admissions@shemfordpatna.com",
-    admissionPhone: "+91 9431201060",
+    admissionPhone: "+91 9431201060 / +91 9534098666",
   },
 
   // School Timings

@@ -67,6 +67,17 @@ export default function Footer() {
                   </a>
                 </div>
               )}
+              {t("phone2") && (
+                <div className="flex items-center gap-2 text-sm">
+                  <Phone className="h-4 w-4 text-orange-500 shrink-0" />
+                  <a
+                    href={`tel:${t("phone2Href") || t("phone2")}`}
+                    className="hover:text-orange-400 transition-colors"
+                  >
+                    {t("phone2")}
+                  </a>
+                </div>
+              )}
               {t("email") && (
                 <div className="flex items-center gap-2 text-sm">
                   <Mail className="h-4 w-4 text-orange-500 shrink-0" />

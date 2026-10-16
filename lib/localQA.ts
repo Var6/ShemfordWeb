@@ -13,7 +13,7 @@ export const schoolQA: QAEntry[] = [
   // Contact & Basic Info
   {
     keywords: ["contact", "phone", "call", "number", "email"],
-    answer: "📞 Contact Shemford:\n\n📱 Phone: +91 9431201060\n📧 Email: admissions@shemfordpatna.com\n⏱️ Response Time: 24 business hours",
+    answer: "📞 Contact Shemford:\n\n📱 Phone: +91 9431201060 / +91 9534098666\n📧 Email: admissions@shemfordpatna.com\n⏱️ Response Time: 24 business hours",
   },
   {
     keywords: ["address", "location", "where", "situated"],
@@ -21,25 +21,25 @@ export const schoolQA: QAEntry[] = [
   },
   {
     keywords: ["website", "web", "online"],
-    answer: "🌐 Official Website: https://shemfordpatna.com\n\nCall us: +91 9431201060 for more details",
+    answer: "🌐 Official Website: https://shemfordpatna.com\n\nCall us: +91 9431201060 / +91 9534098666 for more details",
   },
 
   // Admission
   {
     keywords: ["admission", "admit", "join", "enroll", "apply"],
-    answer: "🎓 Admissions Open\n\n✓ Classes: Nursery to Class 10\n✓ Admissions: Year-round\n✓ Contact: admissions@shemfordpatna.com\n✓ Phone: +91 9431201060",
+    answer: "🎓 Admissions Open\n\n✓ Classes: Nursery to Class 10\n✓ Admissions: Year-round\n✓ Contact: admissions@shemfordpatna.com\n✓ Phone: +91 9431201060 / +91 9534098666",
   },
   {
     keywords: ["fee", "cost", "price", "tuition", "charges"],
-    answer: "💰 Fee Structure\n\nFor detailed fee information, please contact:\n📱 +91 9431201060\n🌐 https://shemfordpatna.com\n\nOur admissions team will provide complete details.",
+    answer: "💰 Fee Structure\n\nFor detailed fee information, please contact:\n📱 +91 9431201060 / +91 9534098666\n🌐 https://shemfordpatna.com\n\nOur admissions team will provide complete details.",
   },
   {
     keywords: ["scholarship", "financial aid", "discount"],
-    answer: "🏆 Scholarships Available\n\n✓ Merit-based scholarships offered\n✓ Contact: admissions@shemfordpatna.com\n✓ Phone: +91 9431201060\n\nWe look forward to welcoming talented students!",
+    answer: "🏆 Scholarships Available\n\n✓ Merit-based scholarships offered\n✓ Contact: admissions@shemfordpatna.com\n✓ Phone: +91 9431201060 / +91 9534098666\n\nWe look forward to welcoming talented students!",
   },
   {
     keywords: ["entrance exam", "test", "assessment", "interview"],
-    answer: "📝 Admission Process\n\n1️⃣ Application Form Submission\n2️⃣ Entrance Assessment/Interview\n3️⃣ Document Verification\n4️⃣ Admission Confirmation\n\nContact school for details: +91 9431201060",
+    answer: "📝 Admission Process\n\n1️⃣ Application Form Submission\n2️⃣ Entrance Assessment/Interview\n3️⃣ Document Verification\n4️⃣ Admission Confirmation\n\nContact school for details: +91 9431201060 / +91 9534098666",
   },
 
   // Classes & Curriculum
@@ -97,7 +97,7 @@ export const schoolQA: QAEntry[] = [
   // Documents & Requirements
   {
     keywords: ["document", "documents", "required", "birth certificate", "proof"],
-    answer: "📋 Required Documents\n\n✓ Birth Certificate\n✓ Previous School Report Card\n✓ Medical Records\n✓ Address Proof\n✓ Parent/Guardian ID Proof\n\nContact school for complete list: +91 9431201060",
+    answer: "📋 Required Documents\n\n✓ Birth Certificate\n✓ Previous School Report Card\n✓ Medical Records\n✓ Address Proof\n✓ Parent/Guardian ID Proof\n\nContact school for complete list: +91 9431201060 / +91 9534098666",
   },
 
   // Staff & Teachers
@@ -109,7 +109,7 @@ export const schoolQA: QAEntry[] = [
   // Transport
   {
     keywords: ["hostel", "boarding", "bus", "transport", "pickup"],
-    answer: "🚌 Transport Information\n\nFor details about school buses and pickup routes:\n📞 Call: +91 9431201060\n📧 Email: admissions@shemfordpatna.com",
+    answer: "🚌 Transport Information\n\nFor details about school buses and pickup routes:\n📞 Call: +91 9431201060 / +91 9534098666\n📧 Email: admissions@shemfordpatna.com",
   },
 
   // Achievements
@@ -174,5 +174,5 @@ export function generateLocalResponse(userQuestion: string): string {
   }
 
   // Fallback if no match found
-  return `I don't have that information right now.\n\nPlease contact us directly:\n\n📞 Phone: +91 9431201060\n📧 Email: admissions@shemfordpatna.com\n🌐 Website: https://shemfordpatna.com\n\nWe're here to help! ✨`;
+  return `I don't have that information right now.\n\nPlease contact us directly:\n\n📞 Phone: +91 9431201060 / +91 9534098666\n📧 Email: admissions@shemfordpatna.com\n🌐 Website: https://shemfordpatna.com\n\nWe're here to help! ✨`;
 }

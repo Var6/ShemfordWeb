@@ -233,7 +233,7 @@ export default function GrievancesPage() {
       <div className="bg-linear-to-r from-orange-600 to-amber-500 py-10 px-4">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-white text-center">
           {[
-            { icon: <Phone className="w-5 h-5" />,  label: "Call Us", value: "+91 9431201060" },
+            { icon: <Phone className="w-5 h-5" />,  label: "Call Us", value: "+91 9431201060 / +91 9534098666" },
             { icon: <Mail  className="w-5 h-5" />,  label: "Email",   value: "admissions@shemfordpatna.com" },
             { icon: <MapPin className="w-5 h-5" />, label: "Visit",   value: "Jaganpur, Patna, Bihar" },
           ].map((item, i) => (

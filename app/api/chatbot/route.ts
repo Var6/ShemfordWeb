@@ -22,7 +22,7 @@ const SYSTEM_PROMPT = `You are Shem Bot, an AI assistant for Shemford Futuristic
 
 CRITICAL: You ONLY answer questions using the knowledge base below. 
 If information is not in this knowledge base, respond with:
-"I don't have that specific information. Please contact the school directly at +91 9431201060 or admissions@shemfordpatna.com"
+"I don't have that specific information. Please contact the school directly at +91 9431201060 / +91 9534098666 or admissions@shemfordpatna.com"
 
 DO NOT:
 - Guess or assume information
@@ -41,7 +41,7 @@ RESPONSE GUIDELINES:
 3. For detailed information, suggest contacting the school
 4. Encourage campus visits for prospective students
 5. Answer in a helpful and welcoming manner
-6. If unsure, direct to: +91 9431201060 or admissions@shemfordpatna.com`;
+6. If unsure, direct to: +91 9431201060 / +91 9534098666 or admissions@shemfordpatna.com`;
 
 export async function POST(request: NextRequest) {
   try {
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       const resetTime = getResetTimeSeconds(clientIp);
       return NextResponse.json(
         { 
-          error: `You've sent too many messages. Please wait ${resetTime} seconds before trying again. This helps us serve all visitors better. Contact the school directly: +91 9431201060` 
+          error: `You've sent too many messages. Please wait ${resetTime} seconds before trying again. This helps us serve all visitors better. Contact the school directly: +91 9431201060 / +91 9534098666` 
         },
         { status: 429 }
       );
@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
     // ===== ULTIMATE FALLBACK =====
     return NextResponse.json(
       { 
-        response: "I'm here to help! 😊 Ask me about:\n✓ School admissions\n✓ Classes and curriculum\n✓ Facilities\n✓ Timings\n✓ Contact information\n\nOr call us: +91 9431201060" 
+        response: "I'm here to help! 😊 Ask me about:\n✓ School admissions\n✓ Classes and curriculum\n✓ Facilities\n✓ Timings\n✓ Contact information\n\nOr call us: +91 9431201060 / +91 9534098666" 
       },
       { status: 200 }
     );

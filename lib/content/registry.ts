@@ -62,6 +62,8 @@ export const REGISTRY: Registry = {
           },
           { type: "text", key: "phone", label: "Phone (display)", default: "+91 94312 01060" },
           { type: "text", key: "phoneHref", label: "Phone (dial link)", default: "+919431201060" },
+          { type: "text", key: "phone2", label: "Second phone (display)", default: "+91 95340 98666" },
+          { type: "text", key: "phone2Href", label: "Second phone (dial link)", default: "+919534098666" },
           { type: "text", key: "email", label: "General email", default: "info@shemfordpatna.com" },
           {
             type: "text",
@@ -1694,12 +1696,12 @@ export const REGISTRY: Registry = {
               },
               {
                 "label": "School Email ID",
-                "value": "admissions@pat.shemford.com, principal@pat.shemford.com, director@pat.shemford.com",
+                "value": "info@shemfordpatna.com, admissions@shemfordpatna.com",
                 "kind": "email"
               },
               {
                 "label": "Contact Details",
-                "value": "+91 9534098666, +91 9431201060, +91 7061928947",
+                "value": "+91 9431201060, +91 9534098666",
                 "kind": "phone"
               }
             ],
@@ -1783,12 +1785,12 @@ export const REGISTRY: Registry = {
               },
               {
                 "label": "School Email ID",
-                "value": "admissions@pat.shemford.com, principal@pat.shemford.com, director@pat.shemford.com",
+                "value": "info@shemfordpatna.com, admissions@shemfordpatna.com",
                 "kind": "email"
               },
               {
                 "label": "Contact Details",
-                "value": "+91 9534098666, +91 9431201060, +91 7061928947",
+                "value": "+91 9431201060, +91 9534098666",
                 "kind": "phone"
               }
             ],

@@ -158,6 +158,11 @@ export default function Navbar() {
             <Phone className="h-3 w-3" /> +91 94312 01060
           </a>
           <span className="h-3 w-px bg-gray-700" />
+          <a href="tel:+919534098666"
+            className="flex items-center gap-1.5 hover:text-orange-400 transition-colors">
+            <Phone className="h-3 w-3" /> +91 95340 98666
+          </a>
+          <span className="h-3 w-px bg-gray-700" />
           <a href="mailto:admissions@shemfordpatna.com"
             className="flex items-center gap-1.5 hover:text-orange-400 transition-colors">
             <Mail className="h-3 w-3" /> admissions@shemfordpatna.com

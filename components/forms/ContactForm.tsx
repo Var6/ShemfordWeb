@@ -79,7 +79,14 @@ export default function ContactForm({
                 <div>
                   <p className="text-sm font-semibold">Phone</p>
                   <p className="text-gray-600 dark:text-gray-400">
-                    +91 9431201060
+                    <a href="tel:+919431201060" className="hover:text-orange-500 transition-colors">
+                      +91 9431201060
+                    </a>
+                  </p>
+                  <p className="text-gray-600 dark:text-gray-400">
+                    <a href="tel:+919534098666" className="hover:text-orange-500 transition-colors">
+                      +91 9534098666
+                    </a>
                   </p>
                 </div>
               </div>

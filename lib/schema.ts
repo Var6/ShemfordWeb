@@ -12,12 +12,20 @@ export function generateSchemaMarkup(props: SchemaMarkupProps): string {
     name: "Shemford Futuristic School",
     url: "https://shemford.edu",
     logo: "https://shemford.edu/assets/logo.png",
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "Customer Service",
-      telephone: "+91-XXXX-XXXX-7X",
-      email: "admin@shemford.edu",
-    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "Customer Service",
+        telephone: "+91-9431201060",
+        email: "info@shemfordpatna.com",
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: "Customer Service",
+        telephone: "+91-9534098666",
+        email: "info@shemfordpatna.com",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Jaganpur",
