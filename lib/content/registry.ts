@@ -64,6 +64,18 @@ export const REGISTRY: Registry = {
           { type: "text", key: "phoneHref", label: "Phone (dial link)", default: "+919431201060" },
           { type: "text", key: "phone2", label: "Second phone (display)", default: "+91 95340 98666" },
           { type: "text", key: "phone2Href", label: "Second phone (dial link)", default: "+919534098666" },
+          {
+            type: "text",
+            key: "whatsapp",
+            label: "WhatsApp number (with country code)",
+            default: "+919431201060",
+          },
+          {
+            type: "textarea",
+            key: "whatsappMessage",
+            label: "WhatsApp pre-filled message",
+            default: "Hello Shemford Futuristic School, I would like to know more about admissions.",
+          },
           { type: "text", key: "email", label: "General email", default: "info@shemfordpatna.com" },
           {
             type: "text",

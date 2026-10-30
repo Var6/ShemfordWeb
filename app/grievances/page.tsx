@@ -19,6 +19,7 @@ import { ContentIcon } from "@/lib/content/icons";
 
 export default function GrievancesPage() {
   const { t, list } = usePageContent("grievances");
+  const site = usePageContent("site");
   const categories = t("form.categories").split("\n").map((c) => c.trim()).filter(Boolean);
   const relationships = t("form.relationships").split("\n").map((r) => r.trim()).filter(Boolean);
   const faqs = list<{ q: string; a: string }>("faq.items");
@@ -233,16 +234,47 @@ export default function GrievancesPage() {
       <div className="bg-linear-to-r from-orange-600 to-amber-500 py-10 px-4">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-white text-center">
           {[
-            { icon: <Phone className="w-5 h-5" />,  label: "Call Us", value: "+91 9431201060 / +91 9534098666" },
-            { icon: <Mail  className="w-5 h-5" />,  label: "Email",   value: "admissions@shemfordpatna.com" },
-            { icon: <MapPin className="w-5 h-5" />, label: "Visit",   value: "Jaganpur, Patna, Bihar" },
+            {
+              icon: <Phone className="w-5 h-5" />,
+              label: "Call Us",
+              lines: [
+                { text: site.t("phone"),  href: `tel:${(site.t("phoneHref") || site.t("phone")).replace(/\s/g, "")}`, external: false },
+                { text: site.t("phone2"), href: `tel:${(site.t("phone2Href") || site.t("phone2")).replace(/\s/g, "")}`, external: false },
+              ],
+            },
+            {
+              icon: <Mail className="w-5 h-5" />,
+              label: "Email",
+              lines: [{ text: site.t("admissionsEmail"), href: `mailto:${site.t("admissionsEmail")}`, external: false }],
+            },
+            {
+              icon: <MapPin className="w-5 h-5" />,
+              label: "Visit",
+              lines: [{ text: site.t("address"), href: site.t("mapLink"), external: true }],
+            },
           ].map((item, i) => (
             <div key={i} className="flex flex-col items-center gap-2">
               <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center">
                 {item.icon}
               </div>
               <p className="text-xs font-bold uppercase tracking-widest text-orange-100">{item.label}</p>
-              <p className="text-sm font-medium">{item.value}</p>
+              <div className="flex flex-col gap-0.5 text-sm font-medium">
+                {item.lines.filter((l) => l.text).map((l) =>
+                  l.href ? (
+                    <a
+                      key={l.text}
+                      href={l.href}
+                      target={l.external ? "_blank" : undefined}
+                      rel={l.external ? "noopener noreferrer" : undefined}
+                      className="hover:underline break-words"
+                    >
+                      {l.text}
+                    </a>
+                  ) : (
+                    <span key={l.text} className="break-words">{l.text}</span>
+                  )
+                )}
+              </div>
             </div>
           ))}
         </div>

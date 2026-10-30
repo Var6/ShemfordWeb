@@ -5,6 +5,20 @@
    (including HeroUI's dist, which v4 auto-detection does not scan). */
 @config '../tailwind.config.js';
 
+/* ── Tailwind v4 compat ──
+   v4 changed the default border colour from gray-200 to currentColor, so a
+   bare `border` class renders near-black on light backgrounds. Restore the
+   v3 default so existing cards keep their light hairline borders. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, #e5e7eb);
+  }
+}
+
 /* ── Scrollbar ── */
 .no-visible-scrollbar {
   scrollbar-width: none;
