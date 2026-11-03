@@ -27,7 +27,7 @@ export default async function PedagogicalPlanningCommittee() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
 
         {/* Intro */}
         <div className="bg-white dark:bg-gray-900 border-2 border-orange-100 dark:border-orange-900/30
@@ -40,14 +40,17 @@ export default async function PedagogicalPlanningCommittee() {
         {/* Committee table */}
         <div className="bg-white dark:bg-gray-900 border-2 border-orange-100 dark:border-orange-900/30
           rounded-2xl shadow-xs overflow-hidden">
+          <p className="px-4 pt-3 text-xs text-gray-400 dark:text-gray-500 min-[600px]:hidden">
+            Swipe to see all columns
+          </p>
           <div className="overflow-x-auto">
-            <table className="w-full">
+            <table className="w-full min-w-[560px]">
               <thead>
                 <tr className="bg-linear-to-r from-orange-600 to-amber-500 text-white">
-                  <th className="px-6 py-4 text-center text-sm font-bold w-16">S.No.</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold">Name</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold">Designation</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold">Role</th>
+                  <th className="px-3 md:px-6 py-4 text-center text-sm font-bold w-16">S.No.</th>
+                  <th className="px-3 md:px-6 py-4 text-left text-sm font-bold">Name</th>
+                  <th className="px-3 md:px-6 py-4 text-left text-sm font-bold">Designation</th>
+                  <th className="px-3 md:px-6 py-4 text-left text-sm font-bold">Role</th>
                 </tr>
               </thead>
               <tbody>
@@ -58,16 +61,16 @@ export default async function PedagogicalPlanningCommittee() {
                       ${index % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-orange-50/40 dark:bg-orange-900/5'}
                       hover:bg-orange-50 dark:hover:bg-orange-900/10`}
                   >
-                    <td className="px-6 py-3 text-center text-sm font-semibold text-orange-600">
+                    <td className="px-3 md:px-6 py-3 text-center text-sm font-semibold text-orange-600">
                       {index + 1}
                     </td>
-                    <td className="px-6 py-3 text-sm font-medium text-gray-800 dark:text-gray-200">
+                    <td className="px-3 md:px-6 py-3 text-sm font-medium whitespace-nowrap text-gray-800 dark:text-gray-200">
                       {member.name}
                     </td>
-                    <td className="px-6 py-3 text-sm text-gray-600 dark:text-gray-400">
+                    <td className="px-3 md:px-6 py-3 text-sm text-gray-600 dark:text-gray-400">
                       {member.designation}
                     </td>
-                    <td className="px-6 py-3 text-sm">
+                    <td className="px-3 md:px-6 py-3 text-sm">
                       {member.role && (
                         <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${
                           member.role === 'Advisor'

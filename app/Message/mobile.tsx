@@ -23,15 +23,12 @@ function lines(value: string) {
 
 export default function MessagesPage() {
   // Same content as the desktop view, so an edit updates both.
-  const { t, list } = usePageContent("message");
+  const { list } = usePageContent("message");
   const messages = list<MessageTab>("tabs").filter((m) => m.title);
   const [selected, setSelected] = useState<MessageTab | null>(null);
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-4">
-      <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-gray-100 mb-6">
-        {t("mobileTitle", "Messages")}
-      </h1>
       <div className="grid grid-cols-1 gap-4">
         {messages.map((msg) => (
           <div

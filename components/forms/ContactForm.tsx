@@ -59,7 +59,21 @@ function InfoItem({
 }
 
 const linkClass =
-  "break-all hover:text-orange-600 dark:hover:text-orange-400 transition-colors";
+  "wrap-anywhere hover:text-orange-600 dark:hover:text-orange-400 transition-colors";
+
+/** Renders an address with a soft break before the "@" so a long one wraps there, not mid-word. */
+function BreakableEmail({ email }: { email: string }) {
+  const at = email.indexOf("@");
+  if (at <= 0) return <>{email}</>;
+
+  return (
+    <>
+      {email.slice(0, at)}
+      <wbr />
+      {email.slice(at)}
+    </>
+  );
+}
 
 export default function ContactForm({
   title = "Contact Us",
@@ -174,7 +188,7 @@ export default function ContactForm({
                 <InfoItem icon={<Mail className="w-5 h-5" />} label="Email us">
                   {emails.map((email) => (
                     <a key={email} href={`mailto:${email}`} className={linkClass}>
-                      {email}
+                      <BreakableEmail email={email} />
                     </a>
                   ))}
                 </InfoItem>

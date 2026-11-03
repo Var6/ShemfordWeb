@@ -107,7 +107,7 @@ export default function CalendarPage() {
               <select
                 value={filterCategory}
                 onChange={e => setFilterCategory(e.target.value)}
-                className="pl-11 pr-6 py-3 rounded-xl border border-orange-200 dark:border-orange-800
+                className="w-full sm:w-auto pl-11 pr-6 py-3 rounded-xl border border-orange-200 dark:border-orange-800
                   bg-white dark:bg-gray-900 text-gray-900 dark:text-white
                   focus:outline-hidden focus:ring-2 focus:ring-orange-500 text-sm"
               >
@@ -138,7 +138,7 @@ export default function CalendarPage() {
               {notices.map(notice => (
                 <div
                   key={notice._id}
-                  className={`bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border-2
+                  className={`bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-xs border-2
                     border-orange-100 dark:border-orange-900/30 border-l-4
                     ${priorityBorder[notice.priority || ''] || 'border-l-orange-400'}
                     hover:shadow-md transition-shadow`}

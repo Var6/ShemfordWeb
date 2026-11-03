@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   GraduationCap, Monitor, Microscope, Music, Palette, Users, Wifi, Shield,
   Heart, Book, Coffee, Zap, MapPin, ChevronRight, Eye, X, Star, Award, Clock, Search,
@@ -161,12 +162,12 @@ export default function CampusPage() {
             {filtered.map(facility => {
               const IconComp = iconMap[facility.icon] || MapPin;
               return (
-                <CardContainer key={facility._id} containerClassName="w-full">
+                <CardContainer key={facility._id} containerClassName="w-full h-full items-stretch">
                   <CardBody
                     onClick={() => setSelectedFacility(facility)}
                     className="group bg-white dark:bg-gray-900 border-2 border-orange-100
                       dark:border-orange-900/30 rounded-2xl shadow-xs hover:shadow-xl
-                      transition-shadow duration-300 cursor-pointer overflow-hidden w-full"
+                      transition-shadow duration-300 cursor-pointer overflow-hidden w-full h-full flex flex-col"
                   >
                     {/* Image */}
                     <CardItem translateZ={20} className="w-full">
@@ -178,7 +179,9 @@ export default function CampusPage() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         ) : (
-                          <div className="w-full h-full bg-linear-to-br from-orange-200 to-amber-200" />
+                          <div className="w-full h-full bg-linear-to-br from-orange-200 to-amber-200 flex items-center justify-center">
+                            <IconComp className="w-16 h-16 text-orange-300" />
+                          </div>
                         )}
                         <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent
                           opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -297,13 +300,13 @@ export default function CampusPage() {
                   <h4 className="font-bold mb-0.5">{t("modal.ctaTitle")}</h4>
                   <p className="text-orange-100 text-sm">{t("modal.ctaBody")}</p>
                 </div>
-                <button
-                  onClick={() => setSelectedFacility(null)}
+                <Link
+                  href="/contact"
                   className="bg-white text-orange-600 font-bold px-5 py-2 rounded-xl
                     hover:bg-orange-50 transition-colors text-sm shrink-0"
                 >
                   {t("modal.ctaButton")}
-                </button>
+                </Link>
               </div>
             </div>
           </div>

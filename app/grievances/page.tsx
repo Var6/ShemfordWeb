@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import { Input } from "@heroui/input";
+import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
 import {
   CheckCircle,
@@ -148,16 +148,16 @@ export default function GrievancesPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <Input name="user_phone" label="Phone Number" placeholder="+91 XXXXXXXXXX" className="w-full" />
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Your Relationship to School
+              <div className="flex flex-col gap-1 rounded-medium bg-default-100 hover:bg-default-200
+                px-3 py-2 min-h-14 transition-colors focus-within:ring-2 focus-within:ring-orange-500">
+                <label htmlFor="grievance-relationship" className="text-tiny text-default-600">
+                  Your Relationship to School <span className="text-danger">*</span>
                 </label>
                 <select
+                  id="grievance-relationship"
                   name="relationship"
                   required
-                  className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-xl
-                    bg-white dark:bg-gray-900 text-gray-900 dark:text-white
-                    focus:outline-hidden focus:ring-2 focus:ring-orange-500 text-sm"
+                  className="w-full bg-transparent text-small text-foreground focus:outline-hidden"
                 >
                   <option value="">Select…</option>
                   {relationships.map((r) => (
@@ -172,16 +172,16 @@ export default function GrievancesPage() {
               <Input name="student_class" label="Class / Grade (if applicable)" placeholder="e.g., Class 7 - B" className="w-full" />
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Grievance Category <span className="text-red-500">*</span>
+            <div className="flex flex-col gap-1 rounded-medium bg-default-100 hover:bg-default-200
+              px-3 py-2 min-h-14 transition-colors focus-within:ring-2 focus-within:ring-orange-500">
+              <label htmlFor="grievance-subject" className="text-tiny text-default-600">
+                Grievance Category <span className="text-danger">*</span>
               </label>
               <select
+                id="grievance-subject"
                 name="subject"
                 required
-                className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-xl
-                  bg-white dark:bg-gray-900 text-gray-900 dark:text-white
-                  focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm"
+                className="w-full bg-transparent text-small text-foreground focus:outline-hidden"
               >
                 <option value="">Select a category…</option>
                 {categories.map((c) => (
@@ -190,21 +190,14 @@ export default function GrievancesPage() {
               </select>
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                Detailed Description <span className="text-red-500">*</span>
-              </label>
-              <textarea
-                name="message"
-                required
-                rows={6}
-                placeholder="Please describe your grievance clearly — include dates, names (if relevant), and what outcome you are seeking."
-                className="w-full px-3 py-2.5 border border-gray-300 dark:border-gray-600 rounded-xl
-                  bg-white dark:bg-gray-900 text-gray-900 dark:text-white
-                  placeholder-gray-400 dark:placeholder-gray-500
-                  focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm resize-none"
-              />
-            </div>
+            <Textarea
+              name="message"
+              label="Detailed Description"
+              placeholder="Please describe your grievance clearly — include dates, names (if relevant), and what outcome you are seeking."
+              minRows={6}
+              isRequired
+              className="w-full"
+            />
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Button

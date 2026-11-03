@@ -275,6 +275,9 @@ export default function Home() {
           linkHref={t("notice.linkHref") || "/Announcement"}
         />
       )}
+      {notices.length === 0 && (
+        <div className="h-px bg-gray-100 dark:bg-gray-800 mx-4 sm:mx-6" />
+      )}
 
       <section className="w-full overflow-hidden">
         <div className="w-full px-4 sm:px-6">
@@ -357,7 +360,7 @@ export default function Home() {
                 <Link href={t("cta.primaryHref") || "/contact"}>
                   <Button
                     size="lg"
-                    className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 shadow-md transition-colors"
+                    className="bg-white text-orange-600 hover:bg-orange-50 font-bold px-8 shadow-md transition-colors"
                   >
                     {t("cta.primaryLabel")}
                   </Button>

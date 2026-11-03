@@ -222,16 +222,16 @@ const BlogPage: React.FC = () => {
 
                   {/* Content */}
                   <div className="p-6">
-                    <div className="flex items-center gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-sm text-gray-600 dark:text-gray-400">
                       <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-800 dark:text-orange-200 rounded-full font-medium">
                         {blog.category}
                       </span>
-                      <div className="flex items-center">
-                        <Calendar className="w-4 h-4 mr-1" />
+                      <div className="flex items-center whitespace-nowrap">
+                        <Calendar className="w-4 h-4 mr-1 shrink-0" />
                         {blog.publishDate}
                       </div>
-                      <div className="flex items-center">
-                        <Clock className="w-4 h-4 mr-1" />
+                      <div className="flex items-center whitespace-nowrap">
+                        <Clock className="w-4 h-4 mr-1 shrink-0" />
                         {blog.readTime}
                       </div>
                     </div>

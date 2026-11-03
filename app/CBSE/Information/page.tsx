@@ -27,15 +27,15 @@ export default async function SchoolInfo() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="bg-white dark:bg-gray-900 border-2 border-orange-100 dark:border-orange-900/30
           rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
+              <thead className="hidden md:table-header-group">
                 <tr className="bg-linear-to-r from-orange-600 to-amber-500 text-white">
                   <th className="px-6 py-4 text-center text-sm font-bold w-16">S.No.</th>
-                  <th className="px-6 py-4 text-left text-sm font-bold">Information</th>
+                  <th className="px-6 py-4 text-left text-sm font-bold md:w-56">Information</th>
                   <th className="px-6 py-4 text-left text-sm font-bold">Details</th>
                 </tr>
               </thead>
@@ -43,22 +43,22 @@ export default async function SchoolInfo() {
                 {schoolDetails.map((item, index) => (
                   <tr
                     key={index}
-                    className={`border-b border-orange-100 dark:border-orange-900/20 transition-colors
+                    className={`block md:table-row border-b border-orange-100 dark:border-orange-900/20 transition-colors
                       ${index % 2 === 0 ? 'bg-white dark:bg-gray-900' : 'bg-orange-50/40 dark:bg-orange-900/5'}
                       hover:bg-orange-50 dark:hover:bg-orange-900/10`}
                   >
-                    <td className="px-6 py-4 text-center text-sm font-semibold text-orange-600">
+                    <td className="hidden md:table-cell px-6 py-4 text-center text-sm font-semibold text-orange-600">
                       {index + 1}
                     </td>
-                    <td className="px-6 py-4 text-sm font-semibold text-gray-700 dark:text-gray-300">
+                    <td className="block md:table-cell px-5 md:px-6 pt-4 pb-1 md:py-4 text-xs md:text-sm font-bold md:font-semibold uppercase tracking-wide md:normal-case md:tracking-normal md:whitespace-nowrap text-gray-500 md:text-gray-700 dark:text-gray-400 md:dark:text-gray-300">
                       {item.label}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-400">
+                    <td className="block md:table-cell px-5 md:px-6 pb-4 md:py-4 text-sm text-gray-600 dark:text-gray-400 break-words">
                       {item.kind === 'email' ? (
                         <div className="flex flex-col gap-1">
                           {item.value.split(', ').map((email, i) => (
                             <a key={i} href={`mailto:${email.trim()}`}
-                              className="text-orange-600 hover:text-orange-700 hover:underline">
+                              className="break-all text-orange-600 hover:text-orange-700 hover:underline">
                               {email.trim()}
                             </a>
                           ))}

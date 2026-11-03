@@ -40,7 +40,7 @@ const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   return (
     <span className="text-4xl font-bold">
       {prefix}
-      {animatedValue.toLocaleString()} {/* Adding comma to the number */}
+      {animatedValue.toLocaleString()}
       {postfix}
     </span>
   );
@@ -77,12 +77,12 @@ const achievementsList: Achievement[] = [
 
 const AchievementsSection: React.FC = () => {
   return (
-    <div className="xl:gap-6 sm:py-16 xl:px-16">
-      <div className="flex flex-col sm:flex-row items-center justify-between">
+    <div className="py-2">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
         {achievementsList.map((achievement) => (
           <div
             key={achievement.id}
-            className="flex flex-col items-center justify-center mx-4 my-4 sm:my-0"
+            className="flex flex-col items-center justify-center"
           >
             <h2 className="text-orange-400 dark:text-orange-500 text-4xl font-bold flex flex-row">
               {achievement.prefix ? achievement.prefix : ''}
@@ -92,7 +92,7 @@ const AchievementsSection: React.FC = () => {
                 postfix={achievement.postfix}
               />
             </h2>
-            <p className="text-[#ADB7BE] text-base">{achievement.metric}</p>
+            <p className="text-gray-500 dark:text-gray-400 text-base">{achievement.metric}</p>
           </div>
         ))}
       </div>

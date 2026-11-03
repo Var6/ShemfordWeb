@@ -61,7 +61,7 @@ export default async function About() {
           {(timelineImages[index] ?? []).map((src, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={`${src}-${i}`} src={src} alt={`${entry.title} photo ${i + 1}`}
-              className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60" />
+              className="h-28 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60" />
           ))}
         </div>
       </div>
@@ -112,7 +112,7 @@ export default async function About() {
         </div>
 
         {/* Mission */}
-        <div className="mb-14 bg-linear-to-r from-orange-50 to-amber-50 dark:from-orange-900/10 dark:to-amber-900/10 rounded-2xl p-10 border border-orange-100 dark:border-orange-900/30">
+        <div className="mb-14 bg-linear-to-r from-orange-50 to-amber-50 dark:from-orange-900/10 dark:to-amber-900/10 rounded-2xl p-6 sm:p-10 border border-orange-100 dark:border-orange-900/30">
           <h2 className="text-3xl font-bold mb-5">{t('mission.title')}</h2>
           <p className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed whitespace-pre-line">
             {t('mission.body')}
@@ -121,13 +121,19 @@ export default async function About() {
 
         {/* Timeline */}
         <div className="relative w-full overflow-clip mb-14">
-          <h2 className="text-3xl font-bold text-center mb-10">{t('timeline.title')}</h2>
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold">{t('timeline.title')}</h2>
+            <span className="section-accent mx-auto" />
+          </div>
           <Timeline data={data} />
         </div>
 
         {/* Achievements */}
         <div className="mb-14">
-          <h2 className="text-3xl font-bold text-center mb-10">{t('achievements.title')}</h2>
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold">{t('achievements.title')}</h2>
+            <span className="section-accent mx-auto" />
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {achievements.map((ach, i) => (
               <div
@@ -155,13 +161,16 @@ export default async function About() {
         </div>
 
         {/* Why Choose Us */}
-        <div className="bg-linear-to-r from-orange-50 to-amber-50 dark:from-gray-900 dark:to-gray-800 rounded-2xl p-10 border border-orange-100 dark:border-orange-900/30">
-          <h2 className="text-3xl font-bold text-center mb-10">{t('why.title')}</h2>
+        <div className="bg-linear-to-r from-orange-50 to-amber-50 dark:from-gray-900 dark:to-gray-800 rounded-2xl p-5 sm:p-10 border border-orange-100 dark:border-orange-900/30">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold">{t('why.title')}</h2>
+            <span className="section-accent mx-auto" />
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {whyChoose.map((w, i) => (
               <div
                 key={i}
-                className="flex items-start gap-4 bg-white dark:bg-gray-800 rounded-xl p-5 shadow-xs hover:shadow-md transition-shadow"
+                className="flex items-start gap-3 sm:gap-4 bg-white dark:bg-gray-800 rounded-xl p-4 sm:p-5 shadow-xs hover:shadow-md transition-shadow"
               >
                 <div className="w-10 h-10 rounded-full bg-linear-to-br from-orange-400 to-orange-600 flex items-center justify-center shrink-0 shadow-sm">
                   <CheckCircle className="w-5 h-5 text-white" />

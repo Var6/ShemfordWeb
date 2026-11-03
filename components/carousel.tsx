@@ -19,7 +19,6 @@ const Carousel: React.FC<CarouselProps> = ({ images, className, videoUrl, videoF
   const videoSlideIndex = videoUrl ? (videoFirst ? 0 : images.length) : -1;
   const [currentSlide, setCurrentSlide] = useState<number>(0);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   // Advance to next slide; called by timer (images) or video ended event
   const advance = () => {
@@ -29,10 +28,6 @@ const Carousel: React.FC<CarouselProps> = ({ images, className, videoUrl, videoF
   // Image slides: 3s auto-advance. Video slide: wait for 'ended'.
   useEffect(() => {
     if (currentSlide === videoSlideIndex) {
-      // Scroll the carousel into comfortable view
-      containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.scrollBy({ top: 80, behavior: 'smooth' });
-
       // Restart video and wait for it to finish
       const video = videoRef.current;
       if (video) {
@@ -55,7 +50,7 @@ const Carousel: React.FC<CarouselProps> = ({ images, className, videoUrl, videoF
     setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
 
   return (
-    <div ref={containerRef} className={cn('relative w-full overflow-hidden', className)}>
+    <div className={cn('relative w-full overflow-hidden', className)}>
       <div
         className="flex transition-transform duration-500 ease-in-out"
         style={{ transform: `translateX(-${currentSlide * 100}%)`, height: '100%' }}

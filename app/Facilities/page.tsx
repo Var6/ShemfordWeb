@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import {
   GraduationCap, Monitor, Microscope, Music, Palette, Users, Wifi, Shield,
   Heart, Book, Coffee, Zap, MapPin, ChevronRight, Eye, X, Star, Search,
@@ -152,12 +153,12 @@ export default function FacilitiesPage() {
             {filtered.map(facility => {
               const IconComp = iconMap[facility.icon] || MapPin;
               return (
-                <CardContainer key={facility._id} containerClassName="w-full">
+                <CardContainer key={facility._id} containerClassName="w-full h-full items-stretch">
                   <CardBody
                     onClick={() => setSelectedFacility(facility)}
                     className="group bg-white dark:bg-gray-900 border-2 border-orange-100
                       dark:border-orange-900/30 rounded-2xl shadow-xs hover:shadow-xl
-                      transition-shadow duration-300 cursor-pointer overflow-hidden w-full"
+                      transition-shadow duration-300 cursor-pointer overflow-hidden w-full h-full flex flex-col"
                   >
                     <CardItem translateZ={20} className="w-full">
                       <div className="relative h-48 overflow-hidden bg-linear-to-br from-orange-100 to-amber-100">
@@ -281,13 +282,13 @@ export default function FacilitiesPage() {
                   <h4 className="font-bold mb-0.5">{t("modal.ctaTitle")}</h4>
                   <p className="text-orange-100 text-sm">{t("modal.ctaBody")}</p>
                 </div>
-                <button
-                  onClick={() => setSelectedFacility(null)}
+                <Link
+                  href="/contact"
                   className="bg-white text-orange-600 font-bold px-5 py-2 rounded-xl
                     hover:bg-orange-50 transition-colors text-sm shrink-0"
                 >
                   {t("modal.ctaButton")}
-                </button>
+                </Link>
               </div>
             </div>
           </div>

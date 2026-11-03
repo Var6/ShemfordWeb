@@ -40,14 +40,14 @@ function TopperCard({ t }: { t: Topper }) {
   const isCBSE = t.category === "CBSE Board";
 
   return (
-    <div className={`relative bg-white dark:bg-gray-900 rounded-3xl p-6 shadow-md hover:shadow-xl
+    <div className={`relative bg-white dark:bg-gray-900 rounded-3xl px-6 pb-6 pt-14 shadow-md hover:shadow-xl
       transition-all duration-300 hover:-translate-y-1 flex flex-col items-center text-center ${rs.glow}`}>
-      <span className={`absolute top-4 right-4 text-[10px] font-bold px-2 py-0.5 rounded-full text-white ${
+      <span className={`absolute top-4 right-4 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full text-white ${
         isCBSE ? "bg-orange-600" : "bg-amber-500"
       }`}>
         {isCBSE ? "CBSE Board" : "Class Topper"}
       </span>
-      <div className={`absolute top-4 left-4 w-7 h-7 rounded-full ${rs.badge} flex items-center justify-center text-white text-xs font-black shadow-sm`}>
+      <div className={`absolute top-4 left-4 z-10 w-7 h-7 rounded-full ${rs.badge} flex items-center justify-center text-white text-xs font-black shadow-sm`}>
         {rs.label}
       </div>
       <div className={`relative w-24 h-28 rounded-2xl overflow-hidden mb-4 ${rs.ring} shadow-lg`}>
@@ -62,7 +62,7 @@ function TopperCard({ t }: { t: Topper }) {
         {t.percentage}
       </div>
       {t.message && (
-        <p className="mt-3 text-xs text-gray-400 dark:text-gray-500 italic line-clamp-2">"{t.message}"</p>
+        <p className="mt-3 text-xs text-gray-500 dark:text-gray-400 italic line-clamp-2">"{t.message}"</p>
       )}
     </div>
   );
@@ -111,7 +111,7 @@ export default function ToppersPage() {
       {/* ── Hero ── */}
       <div className="w-full bg-linear-to-r from-orange-600 to-amber-500 text-white py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-white/15
+          <div className="flex items-center justify-center w-16 h-16 mx-auto bg-white/15
             rounded-2xl mb-5 border border-white/20">
             <Trophy className="w-8 h-8 text-white" />
           </div>
@@ -125,7 +125,7 @@ export default function ToppersPage() {
             {t("hero.subtitle")}
           </p>
           {!loading && toppers.length > 0 && (
-            <div className="mt-10 flex flex-wrap justify-center gap-8 text-center">
+            <div className="mt-10 grid grid-cols-3 gap-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-8 text-center">
               {[
                 { val: `${toppers.length}+`, label: "Toppers" },
                 { val: toppers.filter(t => t.category === "CBSE Board").length, label: "CBSE Board Toppers" },
@@ -146,10 +146,10 @@ export default function ToppersPage() {
         <div className="bg-white dark:bg-gray-900 border-2 border-orange-100 dark:border-orange-900/30
           rounded-2xl shadow-xs p-4 flex flex-wrap gap-3 items-center">
 
-          <div className="flex rounded-xl overflow-hidden border-2 border-orange-100 dark:border-orange-900/40">
+          <div className="flex w-full sm:w-auto rounded-xl overflow-hidden border-2 border-orange-100 dark:border-orange-900/40">
             {(["All", "Class Topper", "CBSE Board"] as const).map(t => (
               <button key={t} onClick={() => setTab(t)}
-                className={`px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`flex-1 sm:flex-none whitespace-nowrap px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                   tab === t ? 'bg-orange-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-orange-50 dark:hover:bg-orange-900/10'
                 }`}>
                 {t === "All" ? "All Toppers" : t === "CBSE Board" ? "CBSE Board" : "Class Toppers"}
@@ -173,11 +173,11 @@ export default function ToppersPage() {
             </select>
           )}
 
-          <div className="ml-auto flex items-center gap-2 border-2 border-orange-100 dark:border-orange-900/40
+          <div className="w-full sm:w-auto sm:ml-auto flex items-center gap-2 border-2 border-orange-100 dark:border-orange-900/40
             rounded-xl px-3 py-2 bg-orange-50 dark:bg-orange-900/10">
             <Search className="w-4 h-4 text-orange-400" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name…"
-              className="bg-transparent text-sm text-gray-700 dark:text-white outline-hidden w-36 placeholder-gray-400" />
+              className="bg-transparent text-sm text-gray-700 dark:text-white outline-hidden w-full sm:w-36 placeholder-gray-400" />
           </div>
         </div>
       </div>
@@ -192,8 +192,8 @@ export default function ToppersPage() {
           <div className="text-center py-24 bg-orange-50 dark:bg-orange-900/10 rounded-2xl
             border border-orange-100 dark:border-orange-900/30">
             <Trophy className="w-14 h-14 text-orange-300 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-gray-400 dark:text-gray-500">No toppers found</h3>
-            <p className="text-gray-400 mt-1 text-sm">Try changing the filters</p>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">No toppers found</h3>
+            <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">Try changing the filters</p>
           </div>
         ) : (
           <>

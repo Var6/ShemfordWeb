@@ -141,11 +141,6 @@ export default function Faculties({ initialFaculties }: { initialFaculties: Facu
                         transition-colors leading-tight">{faculty.name}</h3>
                       <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{faculty.subject}</p>
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-wide px-3 py-1 rounded-full
-                      bg-orange-100 dark:bg-orange-900/20 text-orange-700 dark:text-orange-300
-                      border border-orange-200 dark:border-orange-800">
-                      {faculty.subject}
-                    </span>
                     <div className="flex items-center gap-1">
                       {Array.from({ length: Math.min(5, Math.max(1, Math.ceil(experienceYears / 6))) }).map((_, i) => (
                         <Star key={i} className="w-3.5 h-3.5 text-amber-400 fill-current" />

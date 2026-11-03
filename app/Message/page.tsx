@@ -18,7 +18,7 @@ interface MessageTab {
 /* Each tab keeps its own gradient so the page reads the same as before, and
    extra tabs added by an admin cycle back through the palette. */
 const GRADIENTS = [
-  'from-orange-700 to-yellow-100',
+  'from-orange-700 to-amber-400',
   'from-orange-700 to-amber-400',
   'from-orange-600 to-amber-400',
   'from-orange-700 to-amber-400',
@@ -67,9 +67,9 @@ function TabPanel({ tab, gradient }: { tab: MessageTab; gradient: string }) {
   return (
     <div
       className={`flex flex-col w-full items-center justify-between gap-5 overflow-hidden relative
-        rounded-2xl p-6 md:p-10 text-white bg-linear-to-tr ${gradient} text-justify shadow-xl`}
+        rounded-2xl p-6 md:p-10 text-white bg-linear-to-tr ${gradient} text-left shadow-xl`}
     >
-      <span className="text-3xl text-primary text-center">{tab.heading}</span>
+      <h2 className="text-3xl font-bold text-white text-center">{tab.heading}</h2>
       {stacked ? (
         <div className="flex flex-col w-full gap-5 text-lg">
           {text}
@@ -98,7 +98,7 @@ export default function Message() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 px-4 py-10">
       <div className="max-w-5xl mx-auto">
-        <div className="h-full md:h-[40rem] perspective-[1000px] relative flex flex-col w-full items-start justify-start mb-40">
+        <div className="relative isolate w-full min-h-[40rem] flex flex-col items-start mb-16">
           {tabs.length > 0 && <Tabs tabs={tabs} />}
         </div>
       </div>

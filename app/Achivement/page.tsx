@@ -197,18 +197,16 @@ export default function AchievementsPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
 
-      {/* ── Hero — no top padding so it sits flush under navbar ── */}
-      <section className="w-full bg-linear-to-r from-orange-600 to-amber-500 pb-16 pt-20 px-4">
-        <div className="max-w-4xl mx-auto text-center text-white">
+      {/* ── Hero ── */}
+      <section className="w-full bg-linear-to-r from-orange-600 to-amber-500 text-white py-20 px-4">
+        <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-white/15
             rounded-2xl mb-5 border border-white/20">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 border border-white/20
-            rounded-full text-sm font-medium mb-4">
-            <Sparkles className="w-4 h-4 text-amber-300" />
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-orange-100 mb-3">
             Excellence &amp; Recognition
-          </div>
+          </p>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">{t("hero.title")}</h1>
           <p className="text-lg text-orange-100 max-w-2xl mx-auto leading-relaxed">
             {t("hero.subtitle")}
@@ -237,9 +235,11 @@ export default function AchievementsPage() {
             {[1,2,3].map((i) => <SkeletonCard key={i} />)}
           </div>
         ) : achievements.length === 0 ? (
-          <div className="text-center py-24">
-            <Trophy className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-gray-400 dark:text-gray-500">No achievements yet</h3>
+          <div className="text-center py-20 bg-orange-50 dark:bg-orange-900/10 rounded-2xl
+            border border-orange-100 dark:border-orange-900/30">
+            <Trophy className="mx-auto w-12 h-12 text-orange-300 mb-4" />
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">No achievements yet</h3>
+            <p className="text-gray-500">Check back soon for new milestones.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

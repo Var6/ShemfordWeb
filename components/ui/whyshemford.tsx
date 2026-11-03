@@ -53,41 +53,44 @@ const Whyshemford = () => {
       </div>
 
       {/* ── 3D scroll card + pillars ── */}
-      <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
-
-        {/* ContainerScroll */}
-        <div className="w-full md:w-1/2">
-          <ContainerScroll
-            titleComponent={
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white text-center">
-                {t("why.scrollTitle")}
-              </h2>
-            }
-          >
-            <Image
-              src={t("why.scrollImage") || "/assets/whyshemford.jpg"}
-              alt="Shemford campus life"
-              height={720}
-              width={1400}
-              className="mx-auto rounded-2xl object-cover h-full object-top-left"
-              draggable={false}
-            />
-          </ContainerScroll>
+      <div className="flex flex-col gap-10">
+        <div>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+            {t("why.scrollTitle")}
+          </h2>
+          <span className="section-accent" />
         </div>
 
-        {/* Pillars */}
-        <div className="w-full md:w-1/2 grid grid-cols-1 gap-5">
-          {pillars.map((p, i) => (
-            <div key={i} className="flex items-start gap-3 group">
-              <div className="mt-1.5 w-2 h-2 rounded-full bg-orange-500 shrink-0 group-hover:scale-150 transition-transform" />
-              <div>
-                <p className="font-semibold text-gray-800 dark:text-gray-100">{p.title}</p>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{p.desc}</p>
+        <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-16">
+
+          {/* ContainerScroll */}
+          <div className="w-full md:w-1/2">
+            <ContainerScroll>
+              <Image
+                src={t("why.scrollImage") || "/assets/whyshemford.jpg"}
+                alt="Shemford campus life"
+                height={720}
+                width={1400}
+                className="mx-auto rounded-2xl object-cover h-full object-top-left"
+                draggable={false}
+              />
+            </ContainerScroll>
+          </div>
+
+          {/* Pillars */}
+          <div className="w-full md:w-1/2 grid grid-cols-1 gap-5">
+            {pillars.map((p, i) => (
+              <div key={i} className="flex items-start gap-3 group">
+                <div className="mt-1.5 w-2 h-2 rounded-full bg-orange-500 shrink-0 group-hover:scale-150 transition-transform" />
+                <div>
+                  <p className="font-semibold text-gray-800 dark:text-gray-100">{p.title}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">{p.desc}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
+        </div>
       </div>
     </div>
   );

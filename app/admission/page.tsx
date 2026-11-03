@@ -57,7 +57,7 @@ export default async function AdmissionPage() {
       {/* Hero */}
       <div className="w-full bg-linear-to-r from-orange-500 to-orange-600 text-white py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest mb-4 opacity-80">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-orange-100 mb-4">
             {t("hero.eyebrow")}
           </p>
           <h1 className="text-5xl md:text-6xl font-bold mb-5 leading-tight">
@@ -78,7 +78,8 @@ export default async function AdmissionPage() {
           {quickInfo.map((card, i) => (
             <div
               key={i}
-              className="bg-linear-to-br from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 border-l-4 border-orange-500 rounded-2xl p-7 shadow-md
+              className="bg-linear-to-br from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 relative overflow-hidden rounded-2xl p-7 shadow-md
+                before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:bg-orange-500
                 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               style={{ perspective: "800px" }}
             >
