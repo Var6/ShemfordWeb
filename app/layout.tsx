@@ -10,6 +10,7 @@ import { siteConfig } from '@/config/site';
 // import { fontSans } from '@/config/fonts';
 import  Navbar from '@/components/ui/navbar';
 import Footer from '@/components/ui/footer';
+import PublicChrome from '@/components/PublicChrome';
 import PublicWidgets from '@/components/PublicWidgets';
 import { getSiteContent } from '@/lib/content/server';
 import { ContentProvider } from '@/lib/content/client';
@@ -113,11 +114,11 @@ export default async function RootLayout({
         <Providers themeProps={{ attribute: 'class', defaultTheme: 'light' }}>
           <ContentProvider value={content}>
             <div className="relative flex min-h-screen flex-col">
-              <Navbar />
+              <PublicChrome><Navbar /></PublicChrome>
               <main className="w-full min-h-screen grow pb-4">
                 {children}
               </main>
-              <Footer />
+              <PublicChrome><Footer /></PublicChrome>
               <PublicWidgets />
             </div>
           </ContentProvider>
