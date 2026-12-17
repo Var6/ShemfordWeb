@@ -9,8 +9,12 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  await connectDB();
-  const body = await req.json();
-  const announcement = await Announcement.create(body);
-  return NextResponse.json(announcement);
+  try {
+    await connectDB();
+    const body = await req.json();
+    const announcement = await Announcement.create(body);
+    return NextResponse.json(announcement);
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message || "Something went wrong" }, { status: 500 });
+  }
 }

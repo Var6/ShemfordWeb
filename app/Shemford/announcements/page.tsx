@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { uploadFiles } from "@/lib/uploadClient";
 import { Plus, Calendar, AlertCircle, FileText, Trash2, Upload, X, Check, Bell, Filter, Search, ChevronDown } from "lucide-react";
 
 export default function AnnouncementsAdmin() {
@@ -29,28 +30,28 @@ export default function AnnouncementsAdmin() {
     fetchAnnouncements();
   }, []);
 
-  async function uploadFiles() {
-    if (!files.length) return [];
-    const formData = new FormData();
-    files.forEach((file) => formData.append("files", file));
-    const res = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-    return res.json();
-  }
-
   async function handleSubmit() {
-    setIsSubmitting(true);
-    
-    try {
-      const uploadedFiles = await uploadFiles();
+    if (!form.title.trim() || !form.date) {
+      alert("Please enter a title and a date.");
+      return;
+    }
 
-      await fetch("/api/announcements", {
+    setIsSubmitting(true);
+
+    try {
+      const uploadedFiles = await uploadFiles(files);
+
+      const res = await fetch("/api/announcements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, files: uploadedFiles }),
       });
+
+      if (res.status === 401) throw new Error("Your session expired. Please log in again.");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Could not save the announcement. Please try again.");
+      }
 
       setForm({
         title: "",
@@ -62,6 +63,8 @@ export default function AnnouncementsAdmin() {
       setFiles([]);
       setShowForm(false);
       fetchAnnouncements();
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
     }

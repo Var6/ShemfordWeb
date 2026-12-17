@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { uploadFiles } from "@/lib/uploadClient";
 
 interface Faculty {
   _id: string;
@@ -49,40 +50,10 @@ export default function FacultiesAdmin() {
     fetchFaculties();
   }, []);
 
-  /** Shrink large photos in the browser so they stay under the host's request-size limit. */
-  async function compressImage(original: File): Promise<File> {
-    if (original.size <= 1_500_000) return original;
-    try {
-      const bitmap = await createImageBitmap(original);
-      const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/jpeg", 0.85)
-      );
-      if (!blob) return original;
-      return new File([blob], original.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
-    } catch {
-      return original;
-    }
-  }
-
   async function handleUpload(): Promise<string> {
     if (!file) return "";
-
-    const formData = new FormData();
-    formData.append("files", await compressImage(file));
-
-    const res = await fetch("/api/upload", { method: "POST", body: formData });
-    const data = await res.json().catch(() => null);
-
-    if (res.status === 401) throw new Error("Your session expired. Please log in again.");
-    if (!res.ok || !data?.url) {
-      throw new Error(data?.error || "Photo upload failed. Try a smaller image.");
-    }
-    return data.url;
+    const [uploaded] = await uploadFiles([file]);
+    return uploaded.url;
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {

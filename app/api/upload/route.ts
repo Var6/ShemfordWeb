@@ -15,7 +15,7 @@ export async function POST(req: Request) {
         const buffer = Buffer.from(await file.arrayBuffer());
         return new Promise<{ url?: string; name: string }>((resolve, reject) => {
           cloudinary.uploader
-            .upload_stream({ folder: "uploads" }, (error, result) => {
+            .upload_stream({ folder: "uploads", resource_type: "auto" }, (error, result) => {
               if (error) reject(error);
               else resolve({ url: result?.secure_url, name: file.name });
             })

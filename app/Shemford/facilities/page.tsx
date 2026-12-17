@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { uploadFiles } from "@/lib/uploadClient";
 import { 
   Plus, X, Edit, Trash2, Upload, Image, Tag, Users, Calendar,
   Search, Filter, Grid, List, Eye, ArrowLeft, Save, Camera,
@@ -54,16 +55,8 @@ export default function FacilitiesAdminPage() {
   }
 
   async function uploadImage(file: File) {
-    const formData = new FormData();
-    formData.append('files', file);
-    
-    const res = await fetch('/api/upload', {
-      method: 'POST',
-      body: formData,
-    });
-    
-    const data = await res.json();
-    return data.url;
+    const [uploaded] = await uploadFiles([file]);
+    return uploaded.url;
   }
 
   async function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -127,7 +120,7 @@ export default function FacilitiesAdminPage() {
         body: JSON.stringify({ title, description, category, image: imageUrl, icon, features }),
       });
       
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
       
       if (res.ok) {
         resetForm();
