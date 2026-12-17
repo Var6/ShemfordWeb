@@ -9,19 +9,27 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
-  await connectDB();
-  const { name, subject, achievements, experience, joinedDate, bio, message, profileUrl } = await req.json();
+  try {
+    await connectDB();
+    const { name, subject, achievements, experience, joinedDate, bio, message, profileUrl } = await req.json();
 
-  const faculty = await Faculty.create({
-    name,
-    subject,
-    achievements,
-    experience,
-    joinedDate,
-    bio,
-    message,
-    profileUrl,
-  });
+    if (!name?.trim() || !subject?.trim()) {
+      return NextResponse.json({ error: "Name and subject are required" }, { status: 400 });
+    }
 
-  return NextResponse.json(faculty);
+    const faculty = await Faculty.create({
+      name,
+      subject,
+      achievements,
+      experience,
+      joinedDate,
+      bio,
+      message,
+      profileUrl,
+    });
+
+    return NextResponse.json(faculty);
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message || "Something went wrong" }, { status: 500 });
+  }
 }

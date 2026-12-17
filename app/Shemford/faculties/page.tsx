@@ -33,6 +33,7 @@ export default function FacultiesAdmin() {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [error, setError] = useState("");
 
   async function fetchFaculties() {
     try {
@@ -48,18 +49,39 @@ export default function FacultiesAdmin() {
     fetchFaculties();
   }, []);
 
-  async function handleUpload() {
-    if (!file) return null;
-    
+  /** Shrink large photos in the browser so they stay under the host's request-size limit. */
+  async function compressImage(original: File): Promise<File> {
+    if (original.size <= 1_500_000) return original;
+    try {
+      const bitmap = await createImageBitmap(original);
+      const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", 0.85)
+      );
+      if (!blob) return original;
+      return new File([blob], original.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+    } catch {
+      return original;
+    }
+  }
+
+  async function handleUpload(): Promise<string> {
+    if (!file) return "";
+
     const formData = new FormData();
-    formData.append("files", file);
-    
-    const res = await fetch("/api/upload", {
-      method: "POST",
-      body: formData,
-    });
-    
-    const data = await res.json();
+    formData.append("files", await compressImage(file));
+
+    const res = await fetch("/api/upload", { method: "POST", body: formData });
+    const data = await res.json().catch(() => null);
+
+    if (res.status === 401) throw new Error("Your session expired. Please log in again.");
+    if (!res.ok || !data?.url) {
+      throw new Error(data?.error || "Photo upload failed. Try a smaller image.");
+    }
     return data.url;
   }
 
@@ -72,6 +94,13 @@ export default function FacultiesAdmin() {
   }
 
   async function handleSubmit() {
+    setError("");
+
+    if (!form.name.trim() || !form.subject) {
+      setError("Please enter the full name and choose a subject.");
+      return;
+    }
+
     setLoading(true);
     let profileUrl = form.profileUrl;
 
@@ -91,13 +120,18 @@ export default function FacultiesAdmin() {
         body: JSON.stringify({ ...form, profileUrl }),
       });
 
-      if (res.ok) {
-        resetForm();
-        fetchFaculties();
-        setShowForm(false);
+      if (res.status === 401) throw new Error("Your session expired. Please log in again.");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Could not save the faculty member. Please try again.");
       }
-    } catch (error) {
-      console.error("Error submitting faculty:", error);
+
+      resetForm();
+      fetchFaculties();
+      setShowForm(false);
+    } catch (err) {
+      console.error("Error submitting faculty:", err);
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     }
     setLoading(false);
     setUploadingImage(false);
@@ -144,6 +178,7 @@ export default function FacultiesAdmin() {
     setFile(null);
     setImagePreview("");
     setEditingId(null);
+    setError("");
   }
 
   function cancelEdit() {
@@ -319,6 +354,12 @@ export default function FacultiesAdmin() {
                 </div>
               </div>
             </div>
+
+            {error && (
+              <div role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                {error}
+              </div>
+            )}
 
             <div className="flex space-x-4 mt-6">
               <button
