@@ -16,6 +16,7 @@ import {
 
 import { WhatsApp } from "@/components/icons/social";
 import { usePageContent } from "@/lib/content/client";
+import { sendEnquiry } from "@/lib/enquiry";
 import { whatsappLink } from "@/lib/whatsapp";
 
 interface ContactFormProps {
@@ -104,6 +105,26 @@ export default function ContactForm({
     setError("");
 
     try {
+      // Admission form: straight into the admissions panel first; email only if that is down.
+      if (isAdmission && formRef.current) {
+        const fd = new FormData(formRef.current);
+        const sent = await sendEnquiry({
+          parent: String(fd.get("user_name") || ""),
+          student: String(fd.get("subject") || ""),
+          phone: String(fd.get("user_phone") || ""),
+          cls: String(fd.get("student_class") || ""),
+          email: String(fd.get("user_email") || ""),
+          message: String(fd.get("message") || ""),
+          website: String(fd.get("website") || ""),
+        });
+        if (sent.invalid) throw new Error(sent.invalid);
+        if (sent.ok) {
+          setSubmitted(true);
+          formRef.current.reset();
+          setTimeout(() => setSubmitted(false), 5000);
+          return;
+        }
+      }
       if (!process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY) {
         throw new Error("EmailJS public key not configured");
       }
@@ -271,6 +292,7 @@ export default function ContactForm({
                   type="tel"
                   label="Phone Number"
                   placeholder="+91 XXXXXXXXXX"
+                  isRequired={isAdmission}
                   className="w-full"
                 />
                 {isAdmission ? (
@@ -300,6 +322,9 @@ export default function ContactForm({
                   className="w-full"
                 />
               )}
+
+              {/* Hidden from people; bots fill it in and are ignored. */}
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
               <Textarea
                 name="message"
