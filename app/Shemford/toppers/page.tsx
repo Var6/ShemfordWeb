@@ -129,7 +129,10 @@ export default function ToppersAdminPage() {
 
   const filtered = filter === "All" ? toppers : toppers.filter(t => t.category === filter);
 
-  function FormFields({ data, set }: { data: typeof emptyForm | Topper; set: (d: any) => void }) {
+  // Called as a plain function (not <FormFields/>): a component defined inside
+  // another component is a new type each render, which remounts every input
+  // and drops focus after each keystroke.
+  function renderFormFields({ data, set }: { data: typeof emptyForm | Topper; set: (d: any) => void }) {
     return (
       <div className="space-y-4">
         <div className="flex gap-4 items-start">
@@ -214,7 +217,7 @@ export default function ToppersAdminPage() {
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 mb-8">
           <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Add New Topper</h2>
           <form onSubmit={handleAdd}>
-            <FormFields data={form} set={setForm} />
+            {renderFormFields({ data: form, set: setForm })}
             <button type="submit" disabled={loading || !form.photo || !form.name || !form.class || !form.percentage}
               className="mt-6 w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold px-6 py-3 rounded-xl transition">
               {loading ? "Adding…" : "✚ Add Topper"}
@@ -276,7 +279,7 @@ export default function ToppersAdminPage() {
                 </button>
               </div>
               <form onSubmit={handleUpdate} className="p-6">
-                <FormFields data={editForm} set={setEditForm} />
+                {renderFormFields({ data: editForm, set: setEditForm })}
                 <div className="flex gap-3 mt-6">
                   <button type="submit" disabled={loading}
                     className="flex-1 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2">

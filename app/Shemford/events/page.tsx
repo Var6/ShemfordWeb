@@ -20,6 +20,26 @@ type Errors = {
   [K in keyof FormData]?: string;
 };
 
+/** Defined at module scope so it keeps its identity between renders; declared
+ *  inside the page it remounted every input on each keystroke, dropping focus. */
+type InputFieldProps = {
+  icon: React.ElementType;
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+};
+
+const InputField = ({ icon: Icon, label, error, children }: InputFieldProps) => (
+  <div className="space-y-2">
+    <label className="flex items-center gap-2 text-sm font-medium text-gray-700">
+      <Icon className="w-4 h-4 text-blue-600" />
+      {label}
+    </label>
+    {children}
+    {error && <p className="text-sm text-red-600 flex items-center gap-1">⚠️ {error}</p>}
+  </div>
+);
+
 export default function EventsAdminPage() {
   const [formData, setFormData] = useState<FormData>({
     title: "",
@@ -121,24 +141,6 @@ export default function EventsAdminPage() {
       setIsSubmitting(false);
     }
   }
-
-  type InputFieldProps = {
-    icon: React.ElementType;
-    label: string;
-    error?: string;
-    children: React.ReactNode;
-  };
-
-  const InputField = ({ icon: Icon, label, error, children }: InputFieldProps) => (
-    <div className="space-y-2">
-      <label className="flex items-center gap-2 text-sm font-medium text-gray-700">
-        <Icon className="w-4 h-4 text-blue-600" />
-        {label}
-      </label>
-      {children}
-      {error && <p className="text-sm text-red-600 flex items-center gap-1">⚠️ {error}</p>}
-    </div>
-  );
 
   return (
     <div className="min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50">
