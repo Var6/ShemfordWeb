@@ -7,7 +7,7 @@
 
 const MAX_BYTES = 1_500_000;
 
-async function shrinkImage(original: File): Promise<File> {
+export async function shrinkImage(original: File): Promise<File> {
   if (!original.type.startsWith("image/") || original.type === "image/gif") return original;
   if (original.size <= MAX_BYTES) return original;
 

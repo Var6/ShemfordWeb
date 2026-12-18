@@ -1,5 +1,6 @@
 'use client';
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ImageUploader } from "@/components/admin/ImageUploader";
 import { Calendar, Clock, MapPin, Users, Tag, User, Link, Image, Star, Save, Upload } from "lucide-react";
 
 type FormData = {
@@ -56,7 +57,33 @@ export default function EventsAdminPage() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [imagePreview, setImagePreview] = useState("");
+  const [events, setEvents] = useState<{ _id: string; title: string; date: string; venue: string }[]>([]);
+
+  async function fetchEvents() {
+    try {
+      const res = await fetch("/api/events", { cache: "no-store" });
+      const data = await res.json();
+      setEvents(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error("Error fetching events:", error);
+    }
+  }
+
+  useEffect(() => {
+    fetchEvents();
+  }, []);
+
+  async function handleDeleteEvent(id: string) {
+    if (!confirm("Delete this event?")) return;
+
+    try {
+      const res = await fetch(`/api/events/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error();
+      fetchEvents();
+    } catch {
+      alert("Could not delete the event. Please try again.");
+    }
+  }
   const [errors, setErrors] = useState<Errors>({});
 
   const categories = [
@@ -88,12 +115,6 @@ export default function EventsAdminPage() {
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: "" }));
     }
-  };
-
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    handleInputChange("image", value);
-    setImagePreview(value);
   };
 
   async function handleSubmit(e: React.FormEvent<HTMLButtonElement>) {
@@ -130,8 +151,8 @@ export default function EventsAdminPage() {
           registerLink: "",
           organizer: "",
         });
-        setImagePreview("");
         alert("Event created successfully!");
+        fetchEvents();
       } else {
         alert("Error creating event: " + (data.error || "Unknown error"));
       }
@@ -244,23 +265,10 @@ export default function EventsAdminPage() {
               </InputField>
 
               <InputField icon={Image} label="Event Image" error={errors.image}>
-                <input
-                  type="url"
-                  placeholder="Image URL (Cloudinary or other)"
+                <ImageUploader
                   value={formData.image}
-                  onChange={handleImageChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                  onChange={(url) => handleInputChange("image", url)}
                 />
-                {imagePreview && (
-                  <div className="mt-3">
-                    <img
-                      src={imagePreview}
-                      alt="Preview"
-                      className="w-full h-32 object-cover rounded-lg border"
-                      onError={() => setImagePreview("")}
-                    />
-                  </div>
-                )}
               </InputField>
 
               <div className="bg-blue-50 p-4 rounded-lg">
@@ -317,6 +325,31 @@ export default function EventsAdminPage() {
               )}
             </button>
           </div>
+        </div>
+
+        <div className="mt-10 rounded-2xl bg-white p-6 shadow-xl">
+          <h2 className="mb-4 text-xl font-bold text-gray-800">Existing events ({events.length})</h2>
+          {events.length === 0 ? (
+            <p className="text-sm text-gray-500">No events yet.</p>
+          ) : (
+            <ul className="divide-y">
+              {events.map((event) => (
+                <li key={event._id} className="flex items-center justify-between gap-4 py-3">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-gray-800">{event.title}</p>
+                    <p className="text-xs text-gray-500">{event.date} · {event.venue}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteEvent(event._id)}
+                    className="shrink-0 text-sm font-medium text-red-600 hover:text-red-800"
+                  >
+                    Delete
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Footer */}

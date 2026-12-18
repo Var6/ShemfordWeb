@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import React from "react";
+import { uploadFiles } from "@/lib/uploadClient";
 
 import { Calendar, Plus, Trash2, Edit, Bell, Plane, Star } from "lucide-react";
 
@@ -12,6 +13,7 @@ interface CalendarItem {
   description?: string;
   date?: string;
   category?: string;
+  files?: { url: string; name: string }[];
   start?: string;
   end?: string;
   reopen?: string;
@@ -30,32 +32,48 @@ interface FormData {
   file: File | null;
 }
 
+/** Which admin tab an entry belongs to — the public site groups entries by `category`. */
+const HOLIDAY_CATEGORIES = ["religious", "national", "cultural", "educational", "celebration"];
+
+function tabOf(category?: string): "holiday" | "vacation" | "notice" {
+  if (category === "vacation") return "vacation";
+  if (category === "academic" || category === "events") return "notice";
+  return "holiday";
+}
+
+/** ISO timestamp -> value for <input type="date">. */
+const toInputDate = (iso?: string) => (iso ? iso.slice(0, 10) : "");
+
+const fmt = (iso?: string) =>
+  iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+
+const EMPTY_FORM = {
+  title: "",
+  description: "",
+  date: "",
+  category: "",
+  start: "",
+  end: "",
+  reopen: "",
+  priority: "medium",
+  file: null as File | null,
+};
+
 export default function CalendarAdmin() {
   const [activeTab, setActiveTab] = useState<"holiday" | "vacation" | "notice">("holiday");
   const [items, setItems] = useState<CalendarItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [editingItem, setEditingItem] = useState<CalendarItem | null>(null);
+  const [formData, setFormData] = useState(EMPTY_FORM);
 
-const fetchItems = async () => {
+  const fetchItems = async () => {
     try {
-      const res = await fetch("/api/calendar");
+      const res = await fetch("/api/calendar", { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to fetch calendar items");
-      const data: CalendarItem[] = await res.json();
-
-      // Optionally, convert API dates to readable strings
-      const formattedData = data.map(item => ({
-        ...item,
-        date: item.date ? new Date(item.date).toLocaleDateString() : undefined,
-        start: item.start ? new Date(item.start).toLocaleDateString() : undefined,
-        end: item.end ? new Date(item.end).toLocaleDateString() : undefined,
-        reopen: item.reopen ? new Date(item.reopen).toLocaleDateString() : undefined,
-      }));
-
-      setItems(formattedData);
+      const data = await res.json();
+      setItems(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching calendar items:", err);
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -63,48 +81,99 @@ const fetchItems = async () => {
     fetchItems();
   }, []);
 
-  const [formData, setFormData] = useState({
-    title: '',
-    description: '',
-    date: '',
-    category: '',
-    start: '',
-    end: '',
-    reopen: '',
-    priority: 'medium',
-    file: null
-  });
-
-  const handleSubmit = async () => {
-    setLoading(true);
-    
-    const payload = { ...formData, type: activeTab };
-
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
-      setFormData({
-        title: '',
-        description: '',
-        date: '',
-        category: '',
-        start: '',
-        end: '',
-        reopen: '',
-        priority: 'medium',
-        file: null
-      });
-      fetchItems();
-    }, 1000);
+  const resetForm = () => {
+    setFormData(EMPTY_FORM);
+    setEditingItem(null);
   };
 
-  const handleInputChange = (field: keyof FormData, value: string | File | null) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+  const handleSubmit = async () => {
+    if (!formData.title.trim()) return;
+
+    if (activeTab === "holiday" && (!formData.date || !formData.category)) {
+      alert("Please choose a date and a category for the holiday.");
+      return;
+    }
+    if (activeTab === "vacation" && (!formData.start || !formData.end)) {
+      alert("Please choose the start and end dates of the vacation.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const payload: Record<string, unknown> = {
+        title: formData.title.trim(),
+        description: formData.description,
+        // The public calendar groups entries by category, so tabs without a
+        // category picker store a fixed one.
+        category: activeTab === "holiday" ? formData.category : activeTab === "vacation" ? "vacation" : "academic",
+      };
+
+      if (activeTab === "holiday") payload.date = formData.date;
+      if (activeTab === "vacation") {
+        payload.start = formData.start;
+        payload.end = formData.end;
+        if (formData.reopen) payload.reopen = formData.reopen;
+      }
+      if (activeTab === "notice") {
+        payload.priority = formData.priority;
+        if (formData.file) payload.files = await uploadFiles([formData.file]);
+      }
+
+      const res = await fetch(editingItem ? `/api/calendar/${editingItem._id}` : "/api/calendar", {
+        method: editingItem ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (res.status === 401) throw new Error("Your session expired. Please log in again.");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || "Could not save the entry. Please try again.");
+      }
+
+      resetForm();
+      await fetchItems();
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInputChange = (field: keyof typeof EMPTY_FORM, value: string | File | null) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleEdit = (item: CalendarItem) => {
+    setActiveTab(tabOf(item.category));
+    setEditingItem(item);
+    setFormData({
+      title: item.title,
+      description: item.description ?? "",
+      date: toInputDate(item.date),
+      category: HOLIDAY_CATEGORIES.includes(item.category ?? "") ? item.category! : "",
+      start: toInputDate(item.start),
+      end: toInputDate(item.end),
+      reopen: toInputDate(item.reopen),
+      priority: item.priority ?? "medium",
+      file: null,
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleDelete = async (id: string) => {
-    // Simulate delete
-    setItems(items.filter((item: CalendarItem) => item._id !== id));
+    if (!confirm("Delete this entry?")) return;
+
+    try {
+      const res = await fetch(`/api/calendar/${id}`, { method: "DELETE" });
+      if (res.status === 401) throw new Error("Your session expired. Please log in again.");
+      if (!res.ok) throw new Error("Could not delete the entry.");
+      if (editingItem?._id === id) resetForm();
+      await fetchItems();
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Could not delete the entry.");
+    }
   };
 
   const tabConfig = {
@@ -129,7 +198,7 @@ const fetchItems = async () => {
     }
   };
 
-  const filteredItems = items.filter((item: CalendarItem) => item.type === activeTab);
+  const filteredItems = items.filter((item: CalendarItem) => tabOf(item.category) === activeTab);
 
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 to-blue-50">
@@ -165,6 +234,8 @@ const fetchItems = async () => {
                   return (
                     <button
                       key={tab}
+                      type="button"
+                      disabled={!!editingItem && tab !== activeTab}
                       onClick={() => setActiveTab(tab)}
                       className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 ${getTabStyle(tab)}`}
                     >
@@ -301,8 +372,17 @@ const fetchItems = async () => {
                       Saving...
                     </div>
                   ) : (
-                    "Save Entry")}
+                    editingItem ? "Update Entry" : "Save Entry")}
                 </button>
+                {editingItem && (
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="w-full py-3 px-4 rounded-xl font-medium border border-gray-300 text-gray-700 hover:bg-gray-50"
+                  >
+                    Cancel editing
+                  </button>
+                )}
             </div>
           </div>
 
@@ -346,13 +426,13 @@ const fetchItems = async () => {
                           
                           <div className="text-sm text-gray-600 space-y-1">
                             {item.date && (
-                              <p><span className="font-medium">Date:</span> {item.date}</p>
+                              <p><span className="font-medium">Date:</span> {fmt(item.date)}</p>
                             )}
                             {item.start && item.end && (
-                              <p><span className="font-medium">Duration:</span> {item.start} to {item.end}</p>
+                              <p><span className="font-medium">Duration:</span> {fmt(item.start)} to {fmt(item.end)}</p>
                             )}
                             {item.reopen && (
-                              <p><span className="font-medium">Reopen:</span> {item.reopen}</p>
+                              <p><span className="font-medium">Reopen:</span> {fmt(item.reopen)}</p>
                             )}
                             {item.category && (
                               <p><span className="font-medium">Category:</span> {item.category}</p>
@@ -365,7 +445,7 @@ const fetchItems = async () => {
                         
                         <div className="flex gap-2 ml-4">
                           <button 
-                            onClick={() => setEditingItem(item)}
+                            onClick={() => handleEdit(item)}
                             className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-all duration-200"
                           >
                             <Edit className="w-4 h-4" />

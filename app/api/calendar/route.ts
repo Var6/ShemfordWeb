@@ -1,26 +1,22 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Calendar from "@/models/Calendar";
+import { apiHandler } from "@/lib/apiHandler";
 
-// Get all entries
-export async function GET() {
+export const GET = apiHandler(async () => {
   await connectDB();
-  const items = await Calendar.find().sort({ createdAt: -1 });
-  return NextResponse.json(items);
-}
+  return NextResponse.json(await Calendar.find().sort({ createdAt: -1 }));
+});
 
-// Add new entry
-export async function POST(req: Request) {
+export const POST = apiHandler(async (req: Request) => {
   await connectDB();
-  const data = await req.json();
-  const newItem = await Calendar.create(data);
-  return NextResponse.json(newItem);
-}
+  return NextResponse.json(await Calendar.create(await req.json()));
+});
 
-// Delete entry
-export async function DELETE(req: Request) {
+// Kept for older callers that send the id in the body; prefer DELETE /api/calendar/[id].
+export const DELETE = apiHandler(async (req: Request) => {
   await connectDB();
   const { id } = await req.json();
   await Calendar.findByIdAndDelete(id);
   return NextResponse.json({ message: "Deleted successfully" });
-}
+});

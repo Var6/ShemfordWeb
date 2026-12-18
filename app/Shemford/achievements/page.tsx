@@ -1,6 +1,7 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-import { Edit2, Trash2, X, Check, UploadCloud, ImageIcon, Plus } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Edit2, Trash2, X, Check } from "lucide-react";
+import { ImageUploader, MultiImageUploader } from "@/components/admin/ImageUploader";
 
 /* ── Color themes ── */
 export const SCHEMES = [
@@ -28,113 +29,6 @@ function SchemePicker({ value, onChange }: { value: string; onChange: (css: stri
           />
         ))}
       </div>
-    </div>
-  );
-}
-
-/* ── Single image uploader ── */
-function ImageUploader({ value, onChange }: { value: string; onChange: (url: string) => void }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [progress, setProgress] = useState(0);
-  const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState("");
-
-  async function handleFile(file: File) {
-    setError(""); setUploading(true); setProgress(0);
-    const formData = new FormData();
-    formData.append("files", file);
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/upload");
-    xhr.upload.onprogress = (e) => { if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 100)); };
-    xhr.onload = () => {
-      setUploading(false);
-      if (xhr.status === 200) { onChange(JSON.parse(xhr.responseText).url); setProgress(100); }
-      else setError("Upload failed. Try again.");
-    };
-    xhr.onerror = () => { setUploading(false); setError("Upload failed. Try again."); };
-    xhr.send(formData);
-  }
-
-  return (
-    <div className="space-y-2">
-      <input ref={inputRef} type="file" accept="image/*" className="hidden"
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }} />
-      {value ? (
-        <div className="relative w-full h-40 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700">
-          <img src={value} alt="preview" className="w-full h-full object-cover" />
-          <button type="button" onClick={() => onChange("")} className="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white rounded-full p-1"><X className="w-4 h-4" /></button>
-          <button type="button" onClick={() => inputRef.current?.click()} className="absolute bottom-2 right-2 bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded-full flex items-center gap-1"><UploadCloud className="w-3 h-3" /> Change</button>
-        </div>
-      ) : (
-        <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}
-          className="w-full h-36 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center gap-2 text-gray-500 dark:text-gray-400 hover:border-blue-500 hover:text-blue-500 transition disabled:opacity-50">
-          {uploading ? <UploadCloud className="w-8 h-8 animate-bounce" /> : <ImageIcon className="w-8 h-8" />}
-          <span className="text-sm font-medium">{uploading ? "Uploading..." : "Click to upload image"}</span>
-        </button>
-      )}
-      {uploading && (
-        <>
-          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
-            <div className="bg-blue-500 h-2 rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
-          </div>
-          <p className="text-xs text-blue-500 text-right">{progress}%</p>
-        </>
-      )}
-      {error && <p className="text-xs text-red-500">{error}</p>}
-    </div>
-  );
-}
-
-/* ── Multi-image uploader ── */
-function MultiImageUploader({ values, onChange }: { values: string[]; onChange: (urls: string[]) => void }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [uploading, setUploading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [error, setError] = useState("");
-
-  async function handleFile(file: File) {
-    setError(""); setUploading(true); setProgress(0);
-    const formData = new FormData();
-    formData.append("files", file);
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", "/api/upload");
-    xhr.upload.onprogress = (e) => { if (e.lengthComputable) setProgress(Math.round((e.loaded / e.total) * 100)); };
-    xhr.onload = () => {
-      setUploading(false);
-      if (xhr.status === 200) { onChange([...values, JSON.parse(xhr.responseText).url]); setProgress(0); }
-      else setError("Upload failed. Try again.");
-    };
-    xhr.onerror = () => { setUploading(false); setError("Upload failed."); };
-    xhr.send(formData);
-  }
-
-  function remove(idx: number) { onChange(values.filter((_, i) => i !== idx)); }
-
-  return (
-    <div className="space-y-3">
-      <input ref={inputRef} type="file" accept="image/*" className="hidden"
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }} />
-      {values.length > 0 && (
-        <div className="grid grid-cols-4 gap-2">
-          {values.map((url, i) => (
-            <div key={i} className="relative h-20 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700">
-              <img src={url} alt={`photo-${i}`} className="w-full h-full object-cover" />
-              <button type="button" onClick={() => remove(i)} className="absolute top-1 right-1 bg-red-500 hover:bg-red-600 text-white rounded-full p-0.5"><X className="w-3 h-3" /></button>
-            </div>
-          ))}
-        </div>
-      )}
-      <button type="button" onClick={() => inputRef.current?.click()} disabled={uploading}
-        className="flex items-center gap-2 px-4 py-2 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-gray-500 dark:text-gray-400 hover:border-blue-500 hover:text-blue-500 transition text-sm disabled:opacity-50">
-        {uploading ? <UploadCloud className="w-4 h-4 animate-bounce" /> : <Plus className="w-4 h-4" />}
-        {uploading ? `Uploading… ${progress}%` : "Add Photo"}
-      </button>
-      {uploading && (
-        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 overflow-hidden">
-          <div className="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style={{ width: `${progress}%` }} />
-        </div>
-      )}
-      {error && <p className="text-xs text-red-500">{error}</p>}
     </div>
   );
 }

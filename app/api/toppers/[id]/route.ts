@@ -1,20 +1,21 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Topper from "@/models/Topper";
+import { apiHandler, idFrom, notFound } from "@/lib/apiHandler";
 
-export async function PUT(req: Request, context: any) {
+export const PUT = apiHandler(async (req: Request, context: any) => {
   await connectDB();
-  const { id } = await context.params;
-  const data = await req.json();
-  const updated = await Topper.findByIdAndUpdate(id, { $set: data }, { new: true });
-  if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const updated = await Topper.findByIdAndUpdate(await idFrom(context), { $set: await req.json() }, {
+    new: true,
+    runValidators: true,
+  });
+  if (!updated) return notFound("Topper");
   return NextResponse.json(updated);
-}
+});
 
-export async function DELETE(_req: Request, context: any) {
+export const DELETE = apiHandler(async (_req: Request, context: any) => {
   await connectDB();
-  const { id } = await context.params;
-  const deleted = await Topper.findByIdAndDelete(id);
-  if (!deleted) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  const deleted = await Topper.findByIdAndDelete(await idFrom(context));
+  if (!deleted) return notFound("Topper");
   return NextResponse.json({ message: "Deleted" });
-}
+});

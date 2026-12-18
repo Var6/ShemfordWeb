@@ -1,35 +1,21 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Announcement from "@/models/Announcement";
+import { apiHandler, idFrom, notFound } from "@/lib/apiHandler";
 
-export async function PUT(req: Request) {
+export const PUT = apiHandler(async (req: Request, context: any) => {
   await connectDB();
-
-  // Extract id from URL
-  const url = new URL(req.url);
-  const segments = url.pathname.split("/").filter(Boolean);
-  const id = segments[segments.length - 1]; // last segment = id
-
-  if (!id) {
-    return NextResponse.json({ error: "ID not provided" }, { status: 400 });
-  }
-
-  const body = await req.json();
-  const updated = await Announcement.findByIdAndUpdate(id, body, { new: true });
+  const updated = await Announcement.findByIdAndUpdate(await idFrom(context), { $set: await req.json() }, {
+    new: true,
+    runValidators: true,
+  });
+  if (!updated) return notFound("Announcement");
   return NextResponse.json(updated);
-}
+});
 
-export async function DELETE(req: Request) {
+export const DELETE = apiHandler(async (_req: Request, context: any) => {
   await connectDB();
-
-  const url = new URL(req.url);
-  const segments = url.pathname.split("/").filter(Boolean);
-  const id = segments[segments.length - 1];
-
-  if (!id) {
-    return NextResponse.json({ error: "ID not provided" }, { status: 400 });
-  }
-
-  await Announcement.findByIdAndDelete(id);
+  const deleted = await Announcement.findByIdAndDelete(await idFrom(context));
+  if (!deleted) return notFound("Announcement");
   return NextResponse.json({ success: true });
-}
+});

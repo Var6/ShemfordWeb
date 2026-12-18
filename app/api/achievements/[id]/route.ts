@@ -1,32 +1,21 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/mongodb";
 import Achievement from "@/models/Achievement";
+import { apiHandler, idFrom, notFound } from "@/lib/apiHandler";
 
-export async function PUT(request: Request, context: any) {
+export const PUT = apiHandler(async (req: Request, context: any) => {
   await connectDB();
-  const { id } = await context.params;
-
-  const data = await request.json();
-  const updatedAchievement = await Achievement.findByIdAndUpdate(id, { $set: data }, {
+  const updated = await Achievement.findByIdAndUpdate(await idFrom(context), { $set: await req.json() }, {
     new: true,
+    runValidators: true,
   });
+  if (!updated) return notFound("Achievement");
+  return NextResponse.json(updated);
+});
 
-  if (!updatedAchievement) {
-    return NextResponse.json({ error: "Achievement not found" }, { status: 404 });
-  }
-
-  return NextResponse.json(updatedAchievement);
-}
-
-export async function DELETE(request: Request, context: any) {
+export const DELETE = apiHandler(async (_req: Request, context: any) => {
   await connectDB();
-  const { id } = await context.params;
-
-  const deletedAchievement = await Achievement.findByIdAndDelete(id);
-
-  if (!deletedAchievement) {
-    return NextResponse.json({ error: "Achievement not found" }, { status: 404 });
-  }
-
+  const deleted = await Achievement.findByIdAndDelete(await idFrom(context));
+  if (!deleted) return notFound("Achievement");
   return NextResponse.json({ message: "Achievement deleted" });
-}
+});

@@ -3,7 +3,12 @@
 import { useRef, useState } from "react";
 import { ImageIcon, Plus, UploadCloud, X } from "lucide-react";
 
-function upload(file: File, onProgress: (pct: number) => void): Promise<string> {
+import { shrinkImage } from "@/lib/uploadClient";
+
+async function upload(original: File, onProgress: (pct: number) => void): Promise<string> {
+  // Phone photos are often over the host's ~4.5 MB request limit; shrink first.
+  const file = await shrinkImage(original);
+
   return new Promise((resolve, reject) => {
     const formData = new FormData();
 
@@ -25,7 +30,14 @@ function upload(file: File, onProgress: (pct: number) => void): Promise<string> 
       } else if (xhr.status === 401) {
         reject(new Error("Session expired — sign in again"));
       } else {
-        reject(new Error("Upload failed"));
+        let message = "Upload failed. Try a smaller image.";
+
+        try {
+          message = JSON.parse(xhr.responseText).error || message;
+        } catch {
+          /* non-JSON error body (e.g. 413 from the host) */
+        }
+        reject(new Error(message));
       }
     };
     xhr.onerror = () => reject(new Error("Upload failed"));
