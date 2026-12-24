@@ -15,7 +15,7 @@ interface Event {
   registered: number;
   featured: boolean;
   image: string;
-  registerLink: string;
+  registerLink?: string;
   organizer: string;
 }
 

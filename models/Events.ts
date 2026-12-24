@@ -11,7 +11,7 @@ export interface IEvent extends Document {
   registered: number;
   featured: boolean;
   image: string;
-  registerLink: string;
+  registerLink?: string;
   organizer: string;
 }
 
@@ -27,7 +27,7 @@ const EventSchema = new Schema<IEvent>(
     registered: { type: Number, default: 0 },
     featured: { type: Boolean, default: false },
     image: { type: String, required: true }, // Cloudinary URL
-    registerLink: { type: String, required: true },
+    registerLink: { type: String, default: "" }, // optional
     organizer: { type: String, required: true },
   },
   { timestamps: true }

@@ -102,7 +102,6 @@ export default function EventsAdminPage() {
     if (!formData.venue.trim()) newErrors.venue = "Venue is required";
     if (!formData.capacity || parseInt(formData.capacity) <= 0) newErrors.capacity = "Valid capacity is required";
     if (!formData.organizer.trim()) newErrors.organizer = "Organizer name is required";
-    if (!formData.registerLink.trim()) newErrors.registerLink = "Registration link is required";
     if (!formData.image.trim()) newErrors.image = "Event image is required";
 
     setErrors(newErrors);
@@ -254,7 +253,7 @@ export default function EventsAdminPage() {
                 />
               </InputField>
 
-              <InputField icon={Link} label="Registration Link" error={errors.registerLink}>
+              <InputField icon={Link} label="Registration Link (optional)" error={errors.registerLink}>
                 <input
                   type="url"
                   placeholder="https://example.com/register"
