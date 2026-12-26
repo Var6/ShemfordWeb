@@ -4,12 +4,15 @@ import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
+import { sendEnquiry } from "@/lib/enquiry";
+
 let modalShownOnce = false;
 
 export default function AdmissionModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [problem, setProblem] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -29,16 +32,45 @@ export default function AdmissionModal() {
     setLoading(true);
 
     try {
+      // First choice: straight into the admissions panel. If that is down, email as before.
+      const fd = new FormData(formRef.current!);
+      const sent = await sendEnquiry({
+        parent: String(fd.get("user_name") || ""),
+        student: String(fd.get("child_name") || ""),
+        phone: String(fd.get("user_phone") || ""),
+        cls: String(fd.get("student_class") || ""),
+        website: String(fd.get("website") || ""),
+      });
+      if (sent.invalid) {
+        setProblem(sent.invalid);
+        return;
+      }
+      if (sent.ok) {
+        setProblem("");
+        setSubmitted(true);
+        formRef.current?.reset();
+        setTimeout(() => {
+          setIsOpen(false);
+          setSubmitted(false);
+        }, 2000);
+        return;
+      }
       if (!process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY) {
         throw new Error("EmailJS not configured");
       }
 
       emailjs.init({ publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY });
 
-      await emailjs.sendForm(
+      // The email template still reads the child's name from user_email.
+      await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "",
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "",
-        formRef.current!,
+        {
+          user_name: String(fd.get("user_name") || ""),
+          user_email: String(fd.get("child_name") || ""),
+          student_class: String(fd.get("student_class") || ""),
+          user_phone: String(fd.get("user_phone") || ""),
+        },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
       );
 
@@ -102,8 +134,8 @@ export default function AdmissionModal() {
                   />
 
                   <input
-                    type="email"
-                    name="user_email"
+                    type="text"
+                    name="child_name"
                     placeholder="Child's Name"
                     required
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF705B] text-sm"
@@ -121,7 +153,10 @@ export default function AdmissionModal() {
                     placeholder="Contact Number"
                     required
                     className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#FF705B] text-sm"
-                  />              
+                  />
+                  {/* Hidden from people; bots fill it in and are ignored. */}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+                  {problem && <p role="alert" className="text-xs text-red-600">{problem}</p>}
                   <button
                     type="submit"
                     disabled={loading}

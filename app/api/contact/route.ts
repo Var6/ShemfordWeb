@@ -1,11 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+
+const esc = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
 // Configure your email service (using environment variables)
 // You can use Gmail, SendGrid, or any other SMTP service
 
 export async function POST(request: NextRequest) {
   try {
+    if (!checkRateLimit("contact:" + getClientIp(request))) {
+      return NextResponse.json({ success: false, message: "Too many tries. Please wait a minute." }, { status: 429 });
+    }
     const body = await request.json();
     const { user_name, user_email, user_phone, subject, message, student_class } = body;
 
@@ -44,16 +52,16 @@ export async function POST(request: NextRequest) {
       await transporter.sendMail({
         from: process.env.MAIL_FROM,
         to: process.env.MAIL_TO_ADMIN,
-        subject: `New ${subject} from ${user_name}`,
+        subject: `New ${String(subject).replace(/[\r\n]+/g, " ")} from ${String(user_name).replace(/[\r\n]+/g, " ")}`,
         html: `
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${user_name}</p>
-          <p><strong>Email:</strong> ${user_email}</p>
-          <p><strong>Phone:</strong> ${user_phone || "Not provided"}</p>
-          ${student_class ? `<p><strong>Class:</strong> ${student_class}</p>` : ""}
-          <p><strong>Subject:</strong> ${subject}</p>
+          <p><strong>Name:</strong> ${esc(user_name)}</p>
+          <p><strong>Email:</strong> ${esc(user_email)}</p>
+          <p><strong>Phone:</strong> ${esc(user_phone) || "Not provided"}</p>
+          ${student_class ? `<p><strong>Class:</strong> ${esc(student_class)}</p>` : ""}
+          <p><strong>Subject:</strong> ${esc(subject)}</p>
           <p><strong>Message:</strong></p>
-          <p>${message.replace(/\n/g, "<br>")}</p>
+          <p>${esc(message).replace(/\n/g, "<br>")}</p>
         `,
       });
 
@@ -64,7 +72,7 @@ export async function POST(request: NextRequest) {
         subject: "We received your message - Shemford Futuristic School",
         html: `
           <h2>Thank you for contacting us!</h2>
-          <p>Dear ${user_name},</p>
+          <p>Dear ${esc(user_name)},</p>
           <p>We have received your message and will get back to you within 24 business hours.</p>
           <p>If this is urgent, please call us directly at the contact number on our website.</p>
           <p>Best regards,<br>Shemford Futuristic School Team</p>
